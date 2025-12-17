@@ -1,0 +1,52 @@
+import numpy as np
+
+# -----------------------------
+# Input to the neural network
+# -----------------------------
+# Two input features
+X = np.array([12, 4])
+
+# True (actual) output value
+y_true = np.array([10.0])
+
+# -----------------------------
+# Network parameters
+# -----------------------------
+# Weights of the feed-forward neuron
+weights = np.array([0.5, 0.3])
+
+# Bias term
+bias = 1.0
+
+# Threshold value for Huber loss
+delta = 1.0
+
+# -----------------------------
+# Feed-forward step
+# -----------------------------
+# Predicted output = W·X + b
+y_pred = np.dot(weights, X) + bias
+
+# -----------------------------
+# Huber Loss calculation
+# -----------------------------
+# Error between true and predicted output
+error = y_true - y_pred
+
+# Absolute value of the error
+abs_error = np.abs(error)
+
+# Apply Huber loss formula
+# If |error| <= delta → squared loss
+# Else → linear loss
+loss = np.where(
+    abs_error <= delta,
+    0.5 * error**2,
+    delta * (abs_error - 0.5 * delta)
+)
+
+# -----------------------------
+# Output results
+# -----------------------------
+print("Predicted Output:", y_pred)
+print("Huber Loss:", loss)
